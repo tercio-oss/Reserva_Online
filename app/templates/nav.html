@@ -1,0 +1,7 @@
+<a href="/" class="btn btn-dark">Página inicial</a>
+{% if current_user.is_authenticated and current_user.role == 'ADMIN' %}
+<a href="{{url_for('admin_dashboard')}}" class="btn btn-info">Painel</a>
+{% endif %}
+<a href="{{url_for('minhas_reservas')}}" class="btn btn-info">Reservas</a>
+<a href="{{url_for('viagemLista')}}" class="btn btn-info">Viagens</a>
+

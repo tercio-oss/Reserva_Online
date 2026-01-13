@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Excluir Viagem</h2>
+
+    <p>Tem certeza que deseja excluir a viagem:</p>
+    <ul>
+        <li>Origem: {{ viagem.origem }}</li>
+        <li>Destino: {{ viagem.destino }}</li>
+        <li>Data: {{ viagem.data.strftime('%d/%m/%Y') }}</li>
+        <li>Horário: {{ viagem.horario.strftime('%H:%M') }}</li>
+    </ul>
+
+    <form method="POST">
+        {{ form.csrf_token }}
+        <button type="submit" class="btn btn-danger">Excluir</button>
+        <a href="{{ url_for('viagemLista') }}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

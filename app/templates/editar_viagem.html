@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Editar Viagem</h2>
+
+    <form method="POST">
+        {{ form.csrf_token }}
+        
+        <div class="mb-3">
+            {{ form.origem.label(class="form-label") }}
+            {{ form.origem(class="form-control") }}
+        </div>
+        
+        <div class="mb-3">
+            {{ form.destino.label(class="form-label") }}
+            {{ form.destino(class="form-control") }}
+        </div>
+        
+        <div class="mb-3">
+            {{ form.data.label(class="form-label") }}
+            {{ form.data(class="form-control") }}
+        </div>
+        
+        <div class="mb-3">
+            {{ form.horario.label(class="form-label") }}
+            {{ form.horario(class="form-control") }}
+        </div>
+        
+        <div class="mb-3">
+            {{ form.preco.label(class="form-label") }}
+            {{ form.preco(class="form-control") }}
+        </div>
+        
+        <div class="mb-3">
+            {{ form.vagas_disponiveis.label(class="form-label") }}
+            {{ form.vagas_disponiveis(class="form-control") }}
+        </div>
+        
+        {{ form.btnSubmit(class="btn btn-primary") }}
+        <a href="{{ url_for('viagemLista') }}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

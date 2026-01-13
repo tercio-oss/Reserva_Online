@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="containe">
+    <div class="row mt-4">
+        <h3>Painel Administrativo</h3>
+        
+        <ul>
+            <li><a href="{{ url_for('criar_viagem') }}">Criar nova viagem</a></li>
+            <li><a href="{{ url_for('viagemLista') }}">Gerenciar viagens</a></li>
+            <li><a href="{{ url_for('admin_reservas') }}">Ver reservas</a></li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

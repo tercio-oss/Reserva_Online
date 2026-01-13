@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="bg-container">
+
+    <div class="container mt-4 p-4">
+        {% include 'nav.html' %}
+
+        {% if current_user.is_authenticated %}
+        <span class="btn btn-primary">{{ current_user.nome }} {{ current_user.sobrenome }}</span>
+        <a href="{{ url_for('logout') }}"class="btn btn-danger">Sair</a>
+
+        {% else %}
+        <a href="{{url_for('login')}}">Faça login</a>
+        {% endif %}
+
+        <div class="row mt-2">
+            <h1>Seja bem vindo a TFA-Express</h1>
+            <h4>Compre sua passagem com facilidade e Segurança</h4>
+        </div>
+
+        <div class="row mt-5">
+            <h3>Pesquisar Viagem</h3>
+
+            <form method="post" class="row">
+
+                <div class="col-9">
+                    {{ form.csrf_token }}
+                    {{ form.destino.label()}}
+                    {{ form.destino(class="form-control")}}
+                </div>
+
+                <div class="col-3 mt-4">
+                    {{ form.btnSubmit(class="btn btn-primary") }}
+                </div>
+
+            </form>
+
+            <div class="col-12 mt-2">
+
+                {% if viagens is not none %}
+                
+                <h3>Resultado da Pesquisa</h3>
+
+                {% if viagens %}
+                <table class="table text-center table-hover">
+                    <thead>
+                        <tr class="table-primary">
+                            <th>Origem</th>
+                            <th>Destino</th>
+                            <th>Data</th>
+                            <th>Horário</th>
+                            <th>Preço</th>
+                            <th>Vagas</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for v in viagens %}
+                        <tr>
+                            <td>{{ v.origem }}</td>
+                            <td>{{ v.destino }}</td>
+                            <td>{{ v.data.strftime('%d/%m/%Y') }}</td>
+                            <td>{{ v.horario.strftime('%H:%M') }}</td>
+                            <td>{{ v.preco }} KZ</td>
+                            <td>{{ v.vagas_disponiveis }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                    {% else %}
+                    <h5>Nenhuma viagem encontrada.</h5>
+                    {% endif %}
+                    {% endif %}
+            </div>    
+
+        </div>
+
+    </div>
+</div>
+{% endblock %}

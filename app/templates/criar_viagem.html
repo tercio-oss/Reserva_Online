@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+    <div class="row mt-4">
+        <h3>Criar Viagem</h3>
+        <form method="post" class="row mt-4 p-4 border rounded shadow">
+            {{ form.csrf_token }}
+
+            {{ form.origem.label() }}
+            {{ form.origem(class="form-control")}}
+
+            {{ form.destino.label() }}
+            {{ form.destino(class="form-control")}}
+
+            {{ form.data.label() }}
+            {{ form.data(class="form-control")}}
+
+            {{ form.horario.label() }}
+            {{ form.horario(class="form-control")}}
+
+            {{ form.preco.label() }}
+            {{ form.preco(class="form-control")}}
+
+            {{ form.vagas_disponiveis.label() }}
+            {{ form.vagas_disponiveis(class="form-control")}}
+
+            {{ form.btnSubmit(class="btn btn-primary col-12 mt-3")}}
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

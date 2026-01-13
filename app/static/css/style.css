@@ -1,0 +1,21 @@
+.bg-container {
+    background-image: url("../img/bus6.avif");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+}
+
+
+/* Fundo padrão para todas as páginas */
+.default-bg {
+    background-color: #111827;
+    color: #f9fafb;   /* cinza azulado */
+    min-height: 100vh;
+}
+
+.bg-container .container,
+.bg-container .container-fluid {
+    background-color: transparent;
+}
+

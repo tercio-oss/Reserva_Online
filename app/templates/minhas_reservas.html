@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4 p-4">
+    {% include 'nav.html' %}
+    <div class="row mt-4">
+        <h3>Minhas Reservas</h3>
+
+        <div class="col-12  p-4 border rounded shadow">
+            <table class="table text-center table-hover border rounded shadow">
+                <thead>
+                <tr class="table-primary">
+                    <th>Origem</th>
+                    <th>Destino</th>
+                    <th>Data</th>
+                    <th>Horário</th>
+                </tr>
+                </thead>
+                <tbody>
+                    {% for r in reservas %}
+                <tr>
+                    <td>{{ r.viagem.origem }}</td>
+                    <td>{{ r.viagem.destino }}</td>
+                    <td>{{ r.viagem.data.strftime('%d/%m/%Y') }}</td>
+                    <td>{{ r.viagem.horario.strftime('%H:%M') }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4">Nenhuma reserva encontrada.</td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

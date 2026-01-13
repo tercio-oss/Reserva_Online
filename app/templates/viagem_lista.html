@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4 p-4">
+    {% include 'nav.html' %}
+    <div class="row mt-4">
+        <h3>Viagens</h3>
+
+        <div class="col-12 mt-4 p-4 shadow">
+            <table class="table text-center table-hover">
+                <thead>
+                    <tr class="table-primary">
+                        <th>Origem</th>
+                        <th>Destino</th>
+                        <th>Data</th>
+                        <th>Horário</th>
+                        <th>Preço</th>
+                        <th>Vagas</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for v in viagens %}
+                    <tr>
+                        <td>{{ v.origem }}</td>
+                        <td>{{ v.destino }}</td>
+                        <td>{{ v.data.strftime('%d/%m/%Y') }}</td>
+                        <td>{{ v.horario.strftime('%H:%M') }}</td>
+                        <td>{{ v.preco }} KZ</td>
+                        <td>{{ v.vagas_disponiveis }}</td>
+                        <td>
+                    
+                            <div class="d-flex justify-content-center gap-2">
+                                {% if current_user.is_authenticated %}
+                                    <form method="POST" action="{{ url_for('reservar_viagem', viagem_id=v.id) }}">
+                                        <button class="btn btn-secondary btn-sm">Reservar</button>
+                                    </form>
+                                {% else %}
+                                    <a href="{{ url_for('login') }}" class="btn btn-secondary btn-sm">
+                                        Entrar para reservar
+                                    </a>
+                                {% endif %}
+                                {% if current_user.is_authenticated and current_user.role == 'ADMIN' %}
+                                    <a href="{{ url_for('editar_viagem', id=v.id) }}" class="btn btn-warning btn-sm">
+                                        Editar
+                                    </a>
+                                    <form method="POST"
+                                        action="{{ url_for('excluir_viagem', id=v.id) }}"
+                                        style="display:inline;"
+                                        onsubmit="return confirm('Tem certeza que deseja excluir esta viagem?');">
+                                        {{ csrf_token }}
+                                        <button class="btn btn-danger btn-sm">
+                                            Excluir
+                                        </button>
+                                    </form>
+                                {% endif %}
+                            </div>
+                        </td>
+
+                    </tr>
+                </tbody>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
